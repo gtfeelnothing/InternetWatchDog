@@ -292,7 +292,8 @@ internal sealed class WatchdogForm : Form
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true) ?? Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
-            if (enabled) key.SetValue(StartupName, $"\\"{ExePath}\\" --minimized");\n            else key.DeleteValue(StartupName, false);
+            if (enabled) key.SetValue(StartupName, $"\"{ExePath}\" --minimized");
+            else key.DeleteValue(StartupName, false);
             Log(enabled ? "Avvio automatico con Windows attivato." : "Avvio automatico con Windows disattivato.");
         }
         catch (Exception ex) { MessageBox.Show("Non riesco a modificare l'avvio automatico: " + ex.Message, "Internet Watchdog", MessageBoxButtons.OK, MessageBoxIcon.Error); startup.CheckedChanged -= Startup_CheckedChanged; startup.Checked = !enabled; startup.CheckedChanged += Startup_CheckedChanged; }
